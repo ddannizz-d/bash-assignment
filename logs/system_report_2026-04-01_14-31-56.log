@@ -1,0 +1,40 @@
+===== SYSTEM REPORT =====
+
+Disk Usage:
+Filesystem      Size  Used Avail Use% Mounted on
+none            1.9G     0  1.9G   0% /usr/lib/modules/6.6.87.2-microsoft-standard-WSL2
+none            1.9G  4.0K  1.9G   1% /mnt/wsl
+drivers         238G  232G  5.8G  98% /usr/lib/wsl/drivers
+/dev/sdd       1007G  1.7G  954G   1% /
+none            1.9G   76K  1.9G   1% /mnt/wslg
+none            1.9G     0  1.9G   0% /usr/lib/wsl/lib
+rootfs          1.9G  2.7M  1.9G   1% /init
+none            1.9G  480K  1.9G   1% /run
+none            1.9G     0  1.9G   0% /run/lock
+none            1.9G     0  1.9G   0% /run/shm
+none            1.9G   76K  1.9G   1% /mnt/wslg/versions.txt
+none            1.9G   76K  1.9G   1% /mnt/wslg/doc
+C:\             238G  232G  5.8G  98% /mnt/c
+tmpfs           375M  8.0K  375M   1% /run/user/1000
+WARNING: High disk usage on drivers
+WARNING: High disk usage on C:\
+
+Memory Usage:
+               total        used        free      shared  buff/cache   available
+Mem:            3749         313        3316           3         118        3359
+Swap:           1024           0        1024
+
+CPU Load:
+ 14:31:56 up  3:32,  1 user,  load average: 0.01, 0.01, 0.00
+
+Total Running Processes:
+37
+
+Top 5 Memory Consuming Processes:
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         259  0.0  0.5 107172 21120 ?        Ssl  10:59   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wait-for-signal
+root         619  0.0  0.5 293036 19840 ?        Ssl  11:04   0:00 /usr/libexec/packagekitd
+root         212  0.0  0.4  30184 18688 ?        Ss   10:59   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root          78  0.0  0.4  47800 15616 ?        S<s  10:59   0:06 /lib/systemd/systemd-journald
+systemd+     116  0.0  0.3  26204 13696 ?        Ss   10:59   0:02 /lib/systemd/systemd-resolved
+===== END REPORT =====

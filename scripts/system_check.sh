@@ -1,0 +1,31 @@
+#!/bin/bash
+
+LOG_DIR="logs"
+mkdir -p "$LOG_DIR"
+
+DATE=$(date +"%Y-%m-%d_%H-%M-%S")
+LOG_FILE="$LOG_DIR/system_report_$DATE.log"
+
+LOG_FILE="../logs/system_report_$DATE.log"
+
+echo "===== SYSTEM REPORT =====" | tee "$LOG_FILE"
+
+echo -e "\nDisk Usage:" | tee -a "$LOG_FILE"
+df -h | tee -a "$LOG_FILE"
+
+# Warning if disk > 80%
+df -h | awk 'NR>1 {gsub("%",""); if ($5 > 80) print "WARNING: High disk usage on " $1}' | tee -a "$LOG_FILE"
+
+echo -e "\nMemory Usage:" | tee -a "$LOG_FILE"
+free -m | tee -a "$LOG_FILE"
+
+echo -e "\nCPU Load:" | tee -a "$LOG_FILE"
+uptime | tee -a "$LOG_FILE"
+
+echo -e "\nTotal Running Processes:" | tee -a "$LOG_FILE"
+ps aux | wc -l | tee -a "$LOG_FILE"
+
+echo -e "\nTop 5 Memory Consuming Processes:" | tee -a "$LOG_FILE"
+ps aux --sort=-%mem | head -n 6 | tee -a "$LOG_FILE"
+
+echo "===== END REPORT =====" | tee -a "$LOG_FILE"
